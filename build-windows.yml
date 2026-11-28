@@ -1,4 +1,4 @@
-name: Build Swift Download Manager for Windows
+name:.github/workflows/build-windows.yml
 
 on:
   workflow_dispatch:
