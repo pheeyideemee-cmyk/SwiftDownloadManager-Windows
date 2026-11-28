@@ -1,0 +1,38 @@
+WINDOWS INSTALLER BUILD (NO PYTHON REQUIRED ON YOUR PC)
+=======================================================
+
+This project now includes a cloud Windows build workflow:
+.github/workflows/build-windows.yml
+
+It runs on GitHub-hosted Windows runners. Python and PyInstaller are installed
+on the remote runner, not on your computer. It builds:
+- SwiftDownloadManager.exe
+- SwiftDMNativeHost.exe
+- SwiftDownloadManager_Setup.exe
+
+HOW TO RUN THE CLOUD BUILD
+1. Create a GitHub account if you do not already have one.
+2. Create a new repository on GitHub.
+3. Upload the CONTENTS of this project ZIP using GitHub's web interface.
+   Make sure the .github folder is included (hidden folders may need to be
+   shown by your file picker or uploaded separately).
+4. Open the repository's Actions tab.
+5. Select "Build Swift Download Manager for Windows".
+6. Click "Run workflow".
+7. Wait for the workflow to finish. If successful, open the run and download
+   the "SwiftDownloadManager-Windows" artifact.
+8. Inside the downloaded artifact, run SwiftDownloadManager_Setup.exe.
+
+No Python installation or command-line work is required on your PC. A GitHub
+account and browser upload are required to trigger the remote Windows build.
+
+IMPORTANT
+- This workflow has not yet been executed; the installer is not claimed to
+  have been compiled or tested.
+- The installer includes the browser extension files. Browser extension
+  installation and native messaging registration still require browser-specific
+  setup. The extension is not yet published in the Chrome Web Store, Edge
+  Add-ons, or Firefox Add-ons.
+- Video detection only finds media URLs exposed by the webpage/browser. It
+  does not bypass DRM, login restrictions, or encrypted streams.
+- This build does not yet implement segmented multi-connection downloading.

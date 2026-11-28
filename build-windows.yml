@@ -1,0 +1,60 @@
+name: Build Swift Download Manager for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyinstaller
+
+      - name: Build desktop app
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed --name SwiftDownloadManager app/swift_download_manager.py
+          if (!(Test-Path "dist/SwiftDownloadManager.exe")) { throw "Desktop EXE was not created." }
+
+      - name: Build native messaging host
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --clean --onefile --name SwiftDMNativeHost app/native_host.py
+          if (!(Test-Path "dist/SwiftDMNativeHost.exe")) { throw "Native host EXE was not created." }
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup --yes --no-progress
+
+      - name: Build Windows installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { throw "Inno Setup compiler not found." }
+          & $iscc "installer/SwiftDownloadManager.iss"
+          if (!(Test-Path "dist/SwiftDownloadManager_Setup.exe")) { throw "Installer EXE was not created." }
+
+      - name: Upload Windows installer and components
+        uses: actions/upload-artifact@v4
+        with:
+          name: SwiftDownloadManager-Windows
+          path: |
+            dist/SwiftDownloadManager_Setup.exe
+            dist/SwiftDownloadManager.exe
+            dist/SwiftDMNativeHost.exe
+          if-no-files-found: error
+          retention-days: 30

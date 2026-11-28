@@ -1,0 +1,37 @@
+{
+  "manifest_version": 2,
+  "name": "Swift Download Manager Capture",
+  "version": "2.0.0",
+  "description": "Detect accessible media links and send them to Swift Download Manager Pro.",
+  "permissions": [
+    "activeTab",
+    "nativeMessaging",
+    "contextMenus",
+    "<all_urls>"
+  ],
+  "browser_action": {
+    "default_title": "Swift Download Manager",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "applications": {
+    "gecko": {
+      "id": "swiftdm@example.invalid"
+    }
+  }
+}
